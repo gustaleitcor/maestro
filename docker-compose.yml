@@ -4,6 +4,10 @@ services:
       context: ./maestro-orq
       dockerfile: Dockerfile
       target: prod
+      args:
+        # What builds and lines record as the orq that made them; see the
+        # README for how to set it from git.
+        ORQ_VERSION: ${ORQ_VERSION:-dev}
     restart: unless-stopped
     volumes:
       - maestro-orq-data:/data:Z

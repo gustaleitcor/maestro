@@ -64,8 +64,12 @@ says how to work on the book.
 
 ```sh
 cp .env.example .env   # fill in OIDC_CLIENT_SECRET, MACHINE_SECRET and REDIS_URL's password
-podman compose up --build -d
+ORQ_VERSION=$(git -C maestro-orq describe --always --dirty) podman compose up --build -d
 ```
+
+`ORQ_VERSION` is the version of orq that builds and lines record, so that a
+run's record says which scheduler chose its lines and which Python ran its
+generator. Without it they record `dev`.
 
 The reverse proxy sends `/api/*` on the page's host to orq on port 3005, and
 serves `maestro-view/dist` for every other path. The compose file publishes
