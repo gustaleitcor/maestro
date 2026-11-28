@@ -22,7 +22,12 @@ LCFS or PQ a newer line can take the head's place.
 
 A line that no machine would hold, even empty, is never a head and holds
 back no one. A user's share counts their lines assigned, starting and
-running.
+running, for the measures of what users hold now (`drf`, `weighted-drf`,
+`asset`). The measures of what they used count each line's core-seconds
+and megabyte-seconds instead: `decay` weighs each moment by half every
+`half_life_hours`, and `window` counts every moment of the last
+`window_hours` the same and nothing before. Both take the hours kept in
+`user_usage` and the lines running, from when they started to now.
 
 A user may hold at most `user_max_cpus` cores, an administrator's setting
 that the snapshot carries; 0 means no ceiling. What they hold is what their
