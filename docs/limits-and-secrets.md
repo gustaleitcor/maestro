@@ -17,7 +17,8 @@ every part:
   (`BUILD_TIMEOUT`), and a user builds a few at once (`BUILDS_AT_ONCE`).
   Rootless Podman ignores memory and CPU limits on a build, so a build has
   none. A generator runs inside orq as WebAssembly with no access to the
-  host.
+  host. A line's container has no network unless its `maestro.toml` sets
+  `network = true`, and then reaches what the machine's user reaches.
 - Whatever keeps someone's data has a limit on how much. A line keeps at
   most `RUN_OUTPUT_MAX_MB`, a user keeps at most `images_per_user` images,
   and a user's runs keep at most `USER_DATA_MAX_GB` in all. A run that
