@@ -23,9 +23,10 @@ every part:
   most `run_output_max_mb`, a user keeps at most `images_per_user` images,
   and a user's runs keep at most `USER_DATA_MAX_GB` in all. A run that
   isn't kept is deleted `run_retention_days` after its last line ended.
-  The files a build or run was sent from the CLI are kept in the database
-  by digest, at most 1 MiB each and three to a build or run, and aren't
-  counted in `USER_DATA_MAX_GB`.
+  The files a build or run was sent from the CLI, and the Dockerfile,
+  `maestro.toml` and generator each build used, are kept in the database by
+  digest, at most `max_file_kib` each and three to a build or run, once
+  however many builds share one, and aren't counted in `USER_DATA_MAX_GB`.
 - A secret is kept sealed or hashed, and is sent only where it is needed.
   Keys and sessions are stored as hashes. Machines' SSH keys are sealed with
   `MACHINE_SECRET`. A forge token is kept by the CLI, sent for one clone, and
