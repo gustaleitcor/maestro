@@ -163,9 +163,7 @@ changed from Admin › Settings and read where it is needed, through
 The page and `maestro settings` show every limit the list has, so a new one
 needs no code there. What only whoever deploys orq chooses, as where things
 are and what they connect to, is an environment variable read in `config`
-(`DATA_DIR`, `USER_DATA_MAX_GB`, `ALLOWED_FORGE_HOSTS`). A variable that
-was a limit before the page had it only gives the limit its first value
-(`config.LimitSeeds`).
+(`DATA_DIR`, `USER_DATA_MAX_GB`, `ALLOWED_FORGE_HOSTS`).
 
 Every limit has a default and bounds written in `setting` or `config`, a row
 in the book's `admin/policies.md` or `reference/env.md`, and a message for
