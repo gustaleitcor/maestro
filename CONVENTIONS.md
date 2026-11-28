@@ -156,15 +156,20 @@ are chosen starts there.
 
 ### Limits: `config` or `setting`
 
-A limit that whoever deploys orq chooses once is an environment variable read
-in `config` (`RUN_PIDS`, `RUN_OUTPUT_MAX_MB`, `BUILD_TIMEOUT`). A limit an
-administrator changes while orq runs is in `setting`, and is changed from
-Admin › Settings (`images_per_user`, the scheduler). A new limit goes in
-`config` unless it was asked for on the page.
+A number an administrator may want to change while orq runs is a limit in
+`setting.LimitList` (`run_pids`, `build_timeout_minutes`, `tick_seconds`),
+changed from Admin › Settings and read where it is needed, through
+`setting.ReadLimits` or a `setting.Cached` on a path every request takes.
+The page and `maestro settings` show every limit the list has, so a new one
+needs no code there. What only whoever deploys orq chooses, as where things
+are and what they connect to, is an environment variable read in `config`
+(`DATA_DIR`, `USER_DATA_MAX_GB`, `ALLOWED_FORGE_HOSTS`). A variable that
+was a limit before the page had it only gives the limit its first value
+(`config.LimitSeeds`).
 
-Every limit has a default written in `config` or `setting`, a row in the
-book's `reference/env.md` or `admin/policies.md`, and a message for the user
-it stops. See [Limits and secrets](docs/limits-and-secrets.md) for what must have
+Every limit has a default and bounds written in `setting` or `config`, a row
+in the book's `admin/policies.md` or `reference/env.md`, and a message for
+the user it stops that names the value. See [Limits and secrets](docs/limits-and-secrets.md) for what must have
 one.
 
 ### Database

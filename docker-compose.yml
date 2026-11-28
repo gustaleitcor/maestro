@@ -23,7 +23,6 @@ services:
       DB_BACKUP_DIR: /backups
       ALLOWED_ORIGINS: https://maestro.logsad.com
       PODMAN_SOCKET: unix:///run/podman/podman.sock
-      BUILD_TIMEOUT: 30m
       REDIS_URL: ${REDIS_URL}
       VIEW_URL: https://maestro.logsad.com
       # The one identity provider this deployment trusts; values come from .env

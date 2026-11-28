@@ -34,7 +34,6 @@ services:
       ALLOWED_ORIGINS: http://localhost:8080,http://localhost:5173
       VIEW_URL: ${VIEW_URL:-http://localhost:8080}
       PODMAN_SOCKET: unix:///run/podman/podman.sock
-      BUILD_TIMEOUT: 30m
       REDIS_URL: redis://localhost:6379
       OIDC_ISSUER: http://localhost:5556/dex
       OIDC_CLIENT_ID: maestro

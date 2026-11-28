@@ -4,23 +4,23 @@ Lab users are trusted with their own work, and nothing more. These hold for
 every part:
 
 - Whatever signs someone in ends, and can be ended. A session expires
-  (`SESSION_TTL`). A Maestro key expires (`KEY_TTL`), its owner can revoke
+  (`session_ttl_hours`). A Maestro key expires (`key_ttl_days`), its owner can revoke
   it, `maestro logout` revokes the one it holds, and an administrator can
   revoke every key of a user.
 - Who someone is, is read on every request. Whether a caller is an
   administrator comes from their row in `users`, never from something kept in
   the session or the key. That row is as fresh as their last sign-in on the
   page, so a key can outlive a removal from the identity provider by at most
-  `KEY_TTL`. The book says so (`admin/identity.md`).
+  `key_ttl_days`. The book says so (`admin/identity.md`).
 - Whatever runs someone else's code has limits on time, memory, CPU and
   processes. A line's container has all four. A build has a time limit
-  (`BUILD_TIMEOUT`), and a user builds a few at once (`BUILDS_AT_ONCE`).
+  (`build_timeout_minutes`), and a user builds a few at once (`builds_at_once`).
   Rootless Podman ignores memory and CPU limits on a build, so a build has
   none. A generator runs inside orq as WebAssembly with no access to the
   host. A line's container has no network unless its `maestro.toml` sets
   `network = true`, and then reaches what the machine's user reaches.
 - Whatever keeps someone's data has a limit on how much. A line keeps at
-  most `RUN_OUTPUT_MAX_MB`, a user keeps at most `images_per_user` images,
+  most `run_output_max_mb`, a user keeps at most `images_per_user` images,
   and a user's runs keep at most `USER_DATA_MAX_GB` in all. A run that
   isn't kept is deleted `run_retention_days` after its last line ended.
   The files a build or run was sent from the CLI are kept in the database
