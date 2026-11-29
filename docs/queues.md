@@ -39,7 +39,11 @@ The measures of what they used count each line's core-seconds and
 megabyte-seconds instead: `decay` weighs each moment by half every
 `half_life_hours`, and `window` counts every moment of the last
 `window_hours` the same and nothing before. Both take the hours kept in
-`user_usage` and the lines running, from when they started to now.
+`user_usage` and the lines running, from when they started to now. To that
+they add what the user's lines assigned, starting and running will use until
+the next step, `tick_seconds` at the latest. Without it a line given would
+count for nothing until it ran, and one user could be given place after
+place in the same step. The share shown counts it too.
 
 In the score, a line's cores and memory are each divided by what every
 machine has for lines, summed: capacity less what is kept back, over the
