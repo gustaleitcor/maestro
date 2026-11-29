@@ -48,5 +48,5 @@ place in the same step. The share shown counts it too.
 In the score, a line's cores and memory are each divided by what every
 machine has for lines, summed: capacity less what is kept back, over the
 machines orq knows and can reach. That is the total users' shares are
-taken over too. Tetris alone divides by the one machine it fits a line
+taken over too. Best-fit and Tetris divide by the one machine they fit a line
 into.
